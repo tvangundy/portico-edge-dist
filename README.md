@@ -10,10 +10,14 @@ This is a distribution repo only. It does not contain operator tooling, Windsor 
 curl -fsSL -o install-edge.sh \
   https://web.porticoworks.dev/install.sh
 chmod +x install-edge.sh
-./install-edge.sh -o "$HOME/bin"   # put $HOME/bin on your PATH
-# Linux always-on host:
-#   sudo ./install-edge.sh -o /usr/local/bin
-#   sudo edge install
+./install-edge.sh -o "$HOME/bin"
+```
+
+**Linux**
+
+```bash
+sudo ./install-edge.sh -o /usr/local/bin
+sudo edge install
 ```
 
 Then open **http://127.0.0.1:9191** (or the URL printed by `edge install`).

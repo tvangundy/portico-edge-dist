@@ -6,8 +6,8 @@ Everything lives under one **home directory** (`EDGE_HOME`):
 
 ```text
 ~/PorticoEdge/
-  bin/edge     # the application
-  data/        # agent state, WireGuard, logs
+  bin/edge     the application
+  data/        agent state, WireGuard, logs
 ```
 
 ## 1. Prerequisites
@@ -77,7 +77,12 @@ Open `http://<host-ip>:9191` (printed at the end of install).
 
 ```bash
 sudo "${EDGE_HOME}/bin/edge" uninstall --prefix "${EDGE_HOME}"
-# sudo "${EDGE_HOME}/bin/edge" uninstall --purge --prefix "${EDGE_HOME}"
+```
+
+Optional:
+
+```bash
+sudo "${EDGE_HOME}/bin/edge" uninstall --purge --prefix "${EDGE_HOME}"
 ```
 
 ## 5. Foreground (optional)
@@ -87,9 +92,11 @@ Without systemd (debug / temporary):
 ```bash
 export EDGE_DATA_DIR="${EDGE_HOME}/data"
 export PME_RELAY_ENABLED=true
-export VPN_LAN_INTERFACE=eth0   # change to your NIC
+export VPN_LAN_INTERFACE=eth0
 "${EDGE_HOME}/bin/edge" run
 ```
+
+Change to your NIC.
 
 ## 6. Register
 

@@ -49,8 +49,11 @@ curl -fsSL -o /tmp/install-edge.sh \
   https://web.porticoworks.dev/install.sh
 chmod +x /tmp/install-edge.sh
 /tmp/install-edge.sh -o "${EDGE_HOME}/bin"
+```
 
-# Always-on (macOS LaunchDaemon / Linux systemd). LAN NIC and subnet are detected.
+Always-on (macOS LaunchDaemon / Linux systemd). LAN NIC and subnet are detected.
+
+```bash
 sudo "${EDGE_HOME}/bin/edge" install --prefix "${EDGE_HOME}" --add-to-path --port next
 ```
 

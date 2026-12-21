@@ -47,8 +47,18 @@ incus exec portico-edge -- edge doctor
 
 If you already have a privileged Ubuntu container:
 
+**arm64**
+
 ```bash
-./install-edge.sh --os linux --arch arm64 -o /tmp/edge-linux   # or amd64
+./install-edge.sh --os linux --arch arm64 -o /tmp/edge-linux
+incus file push --mode 0755 /tmp/edge-linux/edge CONTAINER:/usr/local/bin/edge
+incus exec CONTAINER -- edge install
+```
+
+**amd64**
+
+```bash
+./install-edge.sh --os linux --arch amd64 -o /tmp/edge-linux
 incus file push --mode 0755 /tmp/edge-linux/edge CONTAINER:/usr/local/bin/edge
 incus exec CONTAINER -- edge install
 ```
@@ -60,8 +70,15 @@ incus exec CONTAINER -- edge install
 Inside the container:
 
 ```bash
-incus exec portico-edge -- edge uninstall          # stop/disable unit; keep data
-incus exec portico-edge -- edge uninstall --purge  # also remove env, binary, data dir
+incus exec portico-edge -- edge uninstall
+```
+
+Stop/disable unit; keep data.
+
+To also delete env, binary, and data:
+
+```bash
+incus exec portico-edge -- edge uninstall --purge
 ```
 
 Destroy the container with Incus (`incus delete --force portico-edge`).

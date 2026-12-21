@@ -6,8 +6,8 @@ Everything lives under one **home directory** (`EDGE_HOME`):
 
 ```text
 ~/PorticoEdge/
-  bin/edge     # the application
-  data/        # agent state, WireGuard, logs
+  bin/edge     the application
+  data/        agent state, WireGuard, logs
 ```
 
 A signed `.pkg` is planned next. Until then: create that tree, download into `bin/`, then `sudo … install --prefix`.
@@ -118,8 +118,14 @@ Open **http://127.0.0.1:9191/host** for the agent console (invites, register). S
 
 ```bash
 sudo "${EDGE_HOME}/bin/edge" uninstall --prefix "${EDGE_HOME}"
-# also remove env, binary, and data/:
-# sudo "${EDGE_HOME}/bin/edge" uninstall --purge --prefix "${EDGE_HOME}"
+```
+
+Also remove env, binary, and data/.
+
+Optional:
+
+```bash
+sudo "${EDGE_HOME}/bin/edge" uninstall --purge --prefix "${EDGE_HOME}"
 ```
 
 ## Foreground (optional)
