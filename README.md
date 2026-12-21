@@ -13,7 +13,7 @@ chmod +x install-edge.sh
 ./install-edge.sh -o "$HOME/bin"   # put $HOME/bin on your PATH
 # Linux always-on host:
 #   sudo ./install-edge.sh -o /usr/local/bin
-#   sudo edge install --lan-interface eth0
+#   sudo edge install
 ```
 
 Then open **http://127.0.0.1:9191** (or the URL printed by `edge install`).

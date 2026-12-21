@@ -63,11 +63,11 @@ chmod +x "${EDGE_HOME}/bin/edge"
 Installs packages if needed, writes `/etc/default/edge` with `EDGE_DATA_DIR=$EDGE_HOME/data`, places/keeps the binary at `$EDGE_HOME/bin/edge`, and enables a systemd unit with `CAP_NET_ADMIN`:
 
 ```bash
-sudo "${EDGE_HOME}/bin/edge" install --prefix "${EDGE_HOME}" --add-to-path --lan-interface eth0 --lan-subnet 192.168.1.0/24 --port next
+sudo "${EDGE_HOME}/bin/edge" install --prefix "${EDGE_HOME}" --add-to-path --port next
 "${EDGE_HOME}/bin/edge" doctor
 ```
 
-Change `eth0` to your NIC and `--lan-subnet` to the agent LAN (e.g. `192.168.1.0/24`, `10.0.0.0/24`; default `192.168.2.0/24` if omitted). Optional flags: `--dry-run`, `--add-to-path` (symlink `/usr/local/bin/edge`), `--port 9191` or `--port next` (first free TCP port from 9191), `--name NAME` (multi-Home: `edge-NAME.service` + `/etc/default/edge-NAME`; prefer `task edge:new -- --target prefix` for fleet), `--no-split-dns`, `--pme-server-url URL`, `--listen-addr 0.0.0.0:9191`.
+Install detects the LAN NIC and subnet from this host, then prints the LAN IP and `Share this agent: <ip>/32`. Override with `--lan-interface` / `--lan-subnet` on a multi-homed machine. Optional flags: `--dry-run`, `--add-to-path` (symlink `/usr/local/bin/edge`), `--port 9191` or `--port next` (first free TCP port from 9191), `--name NAME` (multi-Home: `edge-NAME.service` + `/etc/default/edge-NAME`; prefer `task edge:new -- --target prefix` for fleet), `--no-split-dns`, `--pme-server-url URL`, `--listen-addr 0.0.0.0:9191`.
 
 ### Multiple agents on one host
 
